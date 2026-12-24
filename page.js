@@ -15,3 +15,18 @@ if (first.showModal && !saved()) {
 }
 addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
+// الفيديو: زر تشغيل كبير، وبعد الضغط تظهر أزرار المتصفح
+for (const f of document.querySelectorAll('.film:has(video)')) {
+  const v = f.querySelector('video'), b = f.querySelector('button'); v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play().catch(() => { }); v.focus(); }); v.addEventListener('play', () => { b.hidden = true; v.controls = true; }); v.addEventListener('ended', () => { v.controls = false; b.hidden = false; v.load(); });
+}
+// ألواح القص: أول ما تظهر على الشاشة تنتقل القطع وحدها مرة واحدة، ثم يبدّل الزائر بنفسه
+const cut = document.getElementById('cut');
+if (cut) {
+  const way = w => { cut.dataset.way = w; cut.querySelectorAll('.ways button').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === w)); }; let own = false;
+  cut.querySelector('.ways').addEventListener('click', e => { const w = e.target.closest('button')?.dataset.way; if (w) { own = true; cut.querySelector('.cut-say').setAttribute('aria-live', 'polite'); way(w); } });
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && window.IntersectionObserver) { way('hand'); const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); setTimeout(() => { if (!own) way('auto'); }, 1500); } }, { threshold: .6 }); o.observe(cut.querySelector('.board')); }
+}
+// صورة الإعلان تكبر في نفس الصفحة
+const big = document.getElementById('big');
+if (big?.showModal) { document.querySelector('.strip').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const i = big.querySelector('img'), s = a.querySelector('img'); i.src = a.href; i.alt = s.alt; big.showModal(); }); big.addEventListener('click', e => { if (e.target === big || e.target.tagName === 'IMG') big.close(); }); }
