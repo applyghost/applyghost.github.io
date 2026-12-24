@@ -142,3 +142,5 @@ footer{display:flex;align-items:center;gap:10px;padding-block:clamp(56px,8vw,96p
   @supports (animation-timeline:view()){.app,.show li,.does div,.box,.screen img{animation:rise linear both;animation-timeline:view();animation-range:entry 0 entry 55%}@keyframes rise{from{opacity:.35;transform:translateY(46px)}}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* متصفحات لا تعرف color-mix (Chrome 109 وهو آخر نسخة لويندوز 7، وآيفون قبل 16.2): لون عادي، وإلا ظهرت الكتابة بيضاء على أبيض */
+@supports not (color:color-mix(in srgb,red,red)){.deep{--deep:var(--ink);background:var(--app)}.btn:hover,.get.mine .btn:hover{background:var(--app)}.btn.light:hover{background:#fff}.btn.alt{box-shadow:inset 0 0 0 1.5px var(--app)}.btn.alt:hover{background:none}}

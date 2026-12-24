@@ -16,8 +16,8 @@ if (first.showModal && !saved()) {
 addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 // الفيديو: زر تشغيل كبير، وبعد الضغط تظهر أزرار المتصفح
-for (const f of document.querySelectorAll('.film:has(video)')) {
-  const v = f.querySelector('video'), b = f.querySelector('button'); v.controls = false; b.hidden = false;
+for (const v of document.querySelectorAll('.film video')) { // بلا :has، لأن Firefox 115 على ويندوز 7 لا يعرفها
+  const b = v.parentElement.querySelector('button'); v.controls = false; b.hidden = false;
   b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play().catch(() => { }); v.focus(); }); v.addEventListener('play', () => { b.hidden = true; v.controls = true; }); v.addEventListener('ended', () => { v.controls = false; b.hidden = false; v.load(); });
 }
 // ألواح القص: أول ما تظهر على الشاشة تنتقل القطع وحدها مرة واحدة، ثم يبدّل الزائر بنفسه
