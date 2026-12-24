@@ -1,6 +1,12 @@
-// يضع جهاز الزائر أولًا في كل قسم تنزيل
-const a = navigator.userAgent, mine = /Android/.test(a) ? 'android' : /iPhone|iPad/.test(a) || /Macintosh/.test(a) && navigator.maxTouchPoints > 1 ? 'iphone' : /Windows/.test(a) ? 'windows' : '';
-if (mine) document.querySelectorAll(`.get[data-device="${mine}"]`).forEach((box, i) => { box.parentElement.prepend(box); if (!i) { box.classList.add('mine'); const s = document.createElement('small'); s.textContent = document.body.dataset.mine; box.prepend(s); } });
+// يضع جهاز الزائر أولًا في كل قسم تنزيل. ويندوز 10 و11 يظهران بنفس الاسم في userAgent، فالرقم من userAgentData (13 وما بعده = ويندوز 11)
+const a = navigator.userAgent, phone = /Android/.test(a) ? 'android' : /iPhone|iPad/.test(a) || /Macintosh/.test(a) && navigator.maxTouchPoints > 1 ? 'iphone' : '';
+const mark = find => { let said = false; for (const list of document.querySelectorAll('.gets')) { const box = find(list); if (!box) continue; list.prepend(box); if (!said) { said = true; box.classList.add('mine'); const s = document.createElement('small'); s.textContent = document.body.dataset.mine; box.prepend(s); } } };
+const card = (list, d) => list.querySelector(`.get[data-device="${d}"]`);
+if (phone) mark(l => card(l, phone));
+else if (/Windows/.test(a)) (async () => {
+  let v = /Windows NT 10/.test(a) ? 0 : 7; if (!v) try { v = parseInt((await navigator.userAgentData.getHighEntropyValues(['platformVersion'])).platformVersion) || 0; } catch { /* Firefox لا يقول الرقم: لا نخمّن */ }
+  mark(l => { const eleven = card(l, 'windows11'); return !eleven || v && v < 13 ? card(l, 'windows') : v ? eleven : null; });
+})();
 // قائمة اللغات: تُحفظ اللغة المختارة، وتُغلق القائمة بالضغط خارجها أو بـ Esc
 const menu = document.querySelector('.lang');
 const here = document.documentElement.lang, saved = () => { try { return localStorage.getItem('applyghost.lang'); } catch { return here; } }, keep = l => { try { localStorage.setItem('applyghost.lang', l); } catch { /* المتصفح لا يحفظ */ } };
