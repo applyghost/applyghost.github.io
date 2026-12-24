@@ -68,7 +68,7 @@ a{color:inherit}
 /* الصفحة الأولى */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:var(--gap);padding-block:clamp(36px,4.6vw,66px)}
 .hero h1{font-size:clamp(50px,8.6vw,112px);letter-spacing:-.04em;line-height:1.05;width:fit-content}.hero p{max-width:40ch;margin-top:22px;font-size:clamp(18px,1.7vw,21px);color:var(--soft)}
-.mark{width:100%;max-width:430px;justify-self:center;overflow:visible}.mark .logo{fill:var(--brand)}.mark .lens{fill:#d3e8ff}
+.mark{width:100%;max-width:430px;justify-self:center;overflow:visible}.mark .lens{fill:#d3e8ff}
 [dir=rtl] .hero h1{justify-self:start}
 .list{display:grid;gap:clamp(18px,2.4vw,32px)}
 .app{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;align-items:center;gap:var(--gap);padding:var(--gap)}
