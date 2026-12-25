@@ -36,3 +36,5 @@ if (cut) {
 // صورة الإعلان تكبر في نفس الصفحة
 const big = document.getElementById('big');
 if (big?.showModal) { document.querySelector('.strip').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const i = big.querySelector('img'), s = a.querySelector('img'); i.src = a.href; i.alt = s.alt; big.showModal(); }); big.addEventListener('click', e => { if (e.target === big || e.target.tagName === 'IMG') big.close(); }); }
+// زر الواتساب العائم يختفي لما يظهر زر آخر الصفحة، حتى لا يتكرر
+const chat = document.querySelector('.float'); if (chat && window.IntersectionObserver) new IntersectionObserver(([x]) => chat.classList.toggle('off', x.isIntersecting)).observe(document.querySelector('.ask .btn'));

@@ -121,6 +121,10 @@ section>h2{margin-bottom:clamp(22px,3vw,38px)}
 .get.mine{box-shadow:0 0 0 5px var(--sky);order:-1}
 .get.mine .btn{background:var(--brand);color:#fff;box-shadow:none}.get.mine .btn:hover{background:#6d00cc}
 .get small{align-self:start;margin-bottom:12px;padding:3px 14px;border-radius:99px;background:var(--sky);color:var(--black);font:600 15px/1.6 Plex,Tahoma,sans-serif}
+/* زر الواتساب: أخضر واتساب وعليه أسود، ليقرأه الجميع. العائم أيقونة وحدها على الهاتف */
+.btn.wa{flex:none;background:#25d366;color:var(--black);white-space:nowrap}.btn.wa:hover{background:#5ee08f}.btn.wa svg{width:24px;height:24px;fill:currentColor;stroke:none}.btn.wa b{font-weight:600}
+.ask>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:var(--round);background:var(--card)}.ask .note{margin-top:8px;font-size:18px}
+.float{position:fixed;z-index:15;inset-inline-end:clamp(14px,2vw,28px);bottom:max(18px,env(safe-area-inset-bottom));border-radius:99px;box-shadow:0 14px 34px -8px #000}.float.off{opacity:0;visibility:hidden;transform:translateY(12px)}.btn.float{transition:transform .25s var(--go),background .2s,opacity .25s,visibility .25s}
 footer{display:flex;justify-content:center;padding-block:clamp(56px,8vw,96px) 40px}footer a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-inline:18px;border-radius:14px;font:700 18px/1 Alexandria,Tahoma,sans-serif;text-decoration:none}footer a:hover{background:var(--card)}
 
 @media (max-width:900px){
@@ -133,7 +137,7 @@ footer{display:flex;justify-content:center;padding-block:clamp(56px,8vw,96px) 40
   .cut-top .ways{width:100%}.ways button{flex:1}
   .show li,.show li:nth-child(-n+2){grid-column:span 3}.show li:first-child{grid-column:1/-1}.show li div{padding:14px 16px 18px}.show h3{font-size:17px}.show p{font-size:16px;line-height:1.6}
 }
-@media (max-width:480px){.brand{padding-inline:8px;font-size:19px}.nav .lang .short{display:inline}.nav .lang .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.acts .btn{flex:1 1 100%}.does{grid-template-columns:minmax(0,1fr)}.head{padding:26px 20px 24px}.icon{width:60px;height:60px;border-radius:16px}}
+@media (max-width:480px){.brand{padding-inline:8px;font-size:19px}.nav .lang .short{display:inline}.nav .lang .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.acts .btn{flex:1 1 100%}.ask .btn{width:100%}.btn.float{width:58px;height:58px;padding:0}.float svg{width:30px!important;height:30px!important}.float b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.does{grid-template-columns:minmax(0,1fr)}.head{padding:26px 20px 24px}.icon{width:60px;height:60px;border-radius:16px}}
 @media (max-width:340px){.brand{gap:8px;font-size:17px}.brand img{width:28px}.nav .lang .short{display:none}} /* كرة اللغة وحدها، فيبقى اللوغو في الوسط */
 @media (prefers-reduced-motion:no-preference){
   .stage .phone{animation:up .8s var(--go) both .2s}@keyframes up{from{opacity:0;transform:translateY(30px)}}
