@@ -162,7 +162,7 @@ glass-art{position:relative;display:block;aspect-ratio:4/3;margin:clamp(8px,1vw,
 .also{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;font-size:16px;color:var(--soft);text-align:center}
 .gets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gets.n2{grid-template-columns:repeat(2,1fr)}.gets.n1{grid-template-columns:minmax(0,640px)}
 .get{display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:24px;background:var(--black)}.get.mg{--round:24px}
-.get ol{flex:1;margin:12px 0 22px;padding-inline-start:22px}.get li{margin-block:6px}.get li::marker{color:var(--sky);font-weight:600}
+.get ol{flex:1;margin:12px 0 22px;padding-inline-start:22px}.get li{margin-block:6px}.get li::marker{color:var(--sky);font-weight:600}.get .note{margin-top:10px}
 .get.mine{box-shadow:0 0 0 4px var(--sky);order:-1}
 .get.mine .btn{background:var(--brand);color:#fff;box-shadow:none}.get.mine .btn:hover{background:#7300d6}
 .get small{align-self:start;margin-bottom:12px;padding:3px 14px;border-radius:99px;background:var(--sky);color:var(--black);font:600 15px/1.6 Plex,Tahoma,sans-serif}
