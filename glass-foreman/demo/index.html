@@ -53,7 +53,7 @@
       <button type="button" class="link" id="lb-set2">غيّر مقاسات الألواح عندك</button>
     </div></details>
     <details class="sub fa" id="m-smart"><summary><h2>اكتب وصف الطلب</h2><span class="val" id="v-smart"></span></summary><div class="in">
-      <textarea id="smart" rows="4" aria-label="وصف الطلب" placeholder="مثال: واجهة 520×230 مع جانبين 220 وباب بالنص، زجاج برونزي، اكسسوارات سوداء، U على الجدران وحفر بالأرض والسقف، للزبون أحمد. أو: واجهة 1200×260، 4 غرف بعمق 350"></textarea>
+      <textarea id="smart" rows="4" aria-label="وصف الطلب" placeholder="مثال: واجهة 520×230 مع جانبين 220 وباب بالنص، زجاج برونزي، اكسسوارات سوداء، U على الجدران وحفر بالأرض والسقف، للعميل أحمد. أو: واجهة 1200×260، 4 غرف بعمق 350"></textarea>
       <div class="row"><button id="b-smart" class="primary">ارسم</button><span id="smart-got" role="status"></span></div>
     </div></details>
     <details class="sub sh" id="m-bath"><summary><h2>الحمام: المقاس والبلاط</h2><span class="val" id="v-bath"></span></summary><div class="in" id="bath-in">
@@ -188,7 +188,7 @@
     </div></details>
     <details class="sub" id="m-glass"><summary><h2>الزجاج: اللون والسماكة</h2><span class="val" id="v-glass"></span></summary><div class="in">
       <div class="swatches" id="glass"></div>
-      <div class="fld"><span>سماكة الزجاج حسب طلب الزبون</span><div class="seg" id="thick"><button data-v="6">6 ملم</button><button data-v="8">8 ملم<small class="sh"> يُنصح به</small></button><button data-v="10">10 ملم</button><button data-v="12" class="tk">12 ملم</button><button data-v="15" class="tk">15 ملم</button><button data-v="19" class="tk">19 ملم</button></div><p class="hint sh lim">زجاج الشاور 6 أو 8 أو 10 ملم فقط. أكثر من 10 ثقيل على الحمام.</p><p class="hint fo lim">زجاج الفولدينج 8 أو 10 ملم.</p><p class="hint rl">الدرابزين بدون أعمدة عادةً 12 ملم أو أكثر، ومع أعمدة 8 أو 10 ملم.</p><p class="hint" id="thick-off" hidden>السماكات التي لا تُصنّع في بلدك لا تظهر هنا. تغيّرها من «الإعدادات».</p></div>
+      <div class="fld"><span>سماكة الزجاج حسب طلب العميل</span><div class="seg" id="thick"><button data-v="6">6 ملم</button><button data-v="8">8 ملم<small class="sh"> يُنصح به</small></button><button data-v="10">10 ملم</button><button data-v="12" class="tk">12 ملم</button><button data-v="15" class="tk">15 ملم</button><button data-v="19" class="tk">19 ملم</button></div><p class="hint sh lim">زجاج الشاور 6 أو 8 أو 10 ملم فقط. أكثر من 10 ثقيل على الحمام.</p><p class="hint fo lim">زجاج الفولدينج 8 أو 10 ملم.</p><p class="hint rl">الدرابزين بدون أعمدة عادةً 12 ملم أو أكثر، ومع أعمدة 8 أو 10 ملم.</p><p class="hint" id="thick-off" hidden>السماكات التي لا تُصنّع في بلدك لا تظهر هنا. تغيّرها من «الإعدادات».</p></div>
     </div></details>
     <details class="sub" id="m-metal"><summary><h2><span class="nfo">لون الإكسسوارات و U الألمنيوم</span><span class="fo">لون الألمنيوم والمقابض</span></h2><span class="val" id="v-metal"></span></summary><div class="in">
       <div class="swatches" id="metal"></div><div id="metals"></div>
@@ -272,7 +272,7 @@
     <p id="n-err" role="alert"></p>
     <div class="acts"><button class="primary" id="n-go">ارسم الطلب</button><button type="button" id="n-cancel">إلغاء</button></div>
   </form></dialog>
-<dialog id="d-more" aria-labelledby="more-t"><h2 id="more-t">ما نوع المشروع الآخر؟</h2><p class="hint">يبقى في نفس الطلب، بنفس الزبون ونفس الرقم.</p><div class="hm-kinds" id="more-kinds"></div><form method="dialog" class="acts"><button>إلغاء</button></form></dialog>
+<dialog id="d-more" aria-labelledby="more-t"><h2 id="more-t">ما نوع المشروع الآخر؟</h2><p class="hint">يبقى في نفس الطلب، بنفس العميل ونفس الرقم.</p><div class="hm-kinds" id="more-kinds"></div><form method="dialog" class="acts"><button>إلغاء</button></form></dialog>
 <dialog id="d-ask" role="alertdialog" aria-labelledby="ask-msg"><p id="ask-msg"></p><form method="dialog" class="acts"><button class="primary" id="ask-save" value="save" hidden>احفظ وتابع</button><button class="primary" id="ask-ok" value="ok"></button><button value="">إلغاء</button></form></dialog>
 <dialog id="d-pdf" aria-labelledby="pdf-title"><h2 id="pdf-title">PDF / طباعة</h2><p class="hint" id="pdf-where" role="status"></p>
   <div class="order" data-doc="front"><div><b><span class="nlab">طلبية العميل</span><span class="lb">طلبية المعمل</span></b><small class="lb">جدول القطع بدون رسومات، مع الملاحظات والتوقيع</small><small class="nlab">فيها اسم العميل ورقمه ومقاس <span class="fa">الواجهة</span><span class="sh">الحمام والشاور</span><span class="fo">البلكون والزجاج</span><span class="rl">قطع الدرابزين</span></small></div><button class="primary" data-a="save">تحميل PDF</button><button data-a="share">مشاركة</button><button data-a="print">طباعة</button></div>
@@ -284,9 +284,9 @@
   <form id="c-form" novalidate>
     <label id="c-pick-row">الطلبية<select id="c-pick"></select></label>
     <p class="hint" id="c-found" role="status"></p>
-    <div id="c-new"><p class="hint" data-z="">تُسجّل بدون رسمة، وتقدر ترسمها لاحقًا. الرقم يُعطى عند الاعتماد.</p><p class="hint" data-z="lab">تُسجّل الآن، وتقدر تضيف القطع لاحقًا. الرقم يُعطى عند الاعتماد.</p><div class="two"><label>اسم الزبون<input id="c-customer" maxlength="200" autocomplete="off"></label><label>هاتف الزبون<input id="c-phone" maxlength="60" dir="ltr" inputmode="tel" autocomplete="off"></label></div><label>ملاحظات<input id="c-notes" maxlength="500" autocomplete="off"></label></div>
+    <div id="c-new"><p class="hint" data-z="">تُسجّل بدون رسمة، وتقدر ترسمها لاحقًا. الرقم يُعطى عند الاعتماد.</p><p class="hint" data-z="lab">تُسجّل الآن، وتقدر تضيف القطع لاحقًا. الرقم يُعطى عند الاعتماد.</p><div class="two"><label>اسم العميل<input id="c-customer" maxlength="200" autocomplete="off"></label><label>هاتف العميل<input id="c-phone" maxlength="60" dir="ltr" inputmode="tel" autocomplete="off"></label></div><label>ملاحظات<input id="c-notes" maxlength="500" autocomplete="off"></label></div>
     <label class="check okc"><input id="c-ok" type="checkbox">الطلبية معتمدة</label>
-    <h3>موعد الزبون</h3>
+    <h3>موعد العميل</h3>
     <div class="two"><label>تاريخ التركيب<input id="c-install" type="date"></label><label>ساعة التركيب (اختياري)<input id="c-time" type="time"></label></div>
     <div class="rem" id="c-rem-row"><label class="check"><input id="c-rem" type="checkbox">نبّهني قبل التركيب</label><div class="two"><label>قبل كم يوم<input id="c-days" type="number" min="0" max="60" step="1" inputmode="numeric"></label><label>الساعة<input id="c-at" type="time"></label></div><p class="hint" id="c-wait">يعمل التنبيه بعد اعتماد الطلبية.</p></div>
     <h3 data-z="">مواعيد المصنع</h3><h3 data-z="lab">التجهيز في المعمل</h3>
