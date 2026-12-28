@@ -13,6 +13,8 @@
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="app.css">
 <script>{ const l = location.search.slice(1); if (/^(ar|en|tr)$/.test(l)) { try { localStorage.setItem('sd.lang', l); } catch { /* نافذة خاصة */ } history.replaceState(null, '', location.pathname + location.hash); } }</script>
+<!-- الوضع الفاتح قبل أن تظهر الشاشة، والزر في modern.js. قد لا يُسمح بالتخزين في نافذة خاصة -->
+<script>try { const l = localStorage.getItem('sd.look'); if (l ? l === 'light' : matchMedia('(prefers-color-scheme:light)').matches) document.documentElement.dataset.look = 'light'; } catch {}</script>
 </head>
 <body class="at-home">
 <header id="bar">
@@ -20,6 +22,7 @@
   <nav>
     <button id="net" hidden></button>
     <select id="lang" aria-label="اللغة" title="اللغة"></select>
+    <button id="b-look"></button>
     <button id="b-undo" disabled title="تراجع (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>تراجع</button>
     <button id="b-redo" disabled title="إعادة (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>إعادة</button>
     <button id="b-new">طلبية جديدة</button>
@@ -297,7 +300,7 @@
 <dialog id="d-people" aria-labelledby="pp-title"><h2 id="pp-title">الموظفون والأجهزة</h2><div id="people"></div><form method="dialog"><button>إغلاق</button></form></dialog>
 <dialog id="d-settings"><h2>إعدادات الشركة</h2><p class="hint" id="settings-where" role="status"></p><div id="settings"></div><form method="dialog"><button class="primary">إغلاق</button></form></dialog>
 <div id="toast" role="status"></div>
-<div id="wait" dir="ltr" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#07090b;color:#e3e9ec;font:20px system-ui,sans-serif">Glass Foreman…</div>
+<div id="wait" dir="ltr" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:20px system-ui,sans-serif">Glass Foreman…</div>
 <script src="app.js" onload="document.getElementById('wait').remove()"></script>
 </body>
 </html>
