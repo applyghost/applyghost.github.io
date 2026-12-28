@@ -12,7 +12,7 @@
 <title>Glass Foreman</title>
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="app.css">
-<script>{ const l = location.search.slice(1); if (/^(ar|en|tr)$/.test(l)) { try { localStorage.setItem('sd.lang', l); } catch { /* نافذة خاصة */ } history.replaceState(null, '', location.pathname + location.hash); } }</script>
+<script>{ const l = location.search.slice(1); if (l === 'trials') location.replace('../../subscribers/'); if (/^(ar|en|tr)$/.test(l)) { try { localStorage.setItem('sd.lang', l); } catch { /* نافذة خاصة */ } history.replaceState(null, '', location.pathname + location.hash); } }</script>
 <!-- الوضع الفاتح قبل أن تظهر الشاشة، والزر في modern.js. قد لا يُسمح بالتخزين في نافذة خاصة -->
 <script>try { const l = localStorage.getItem('sd.look'); if (l ? l === 'light' : matchMedia('(prefers-color-scheme:light)').matches) document.documentElement.dataset.look = 'light'; } catch {}</script>
 </head>

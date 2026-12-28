@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><meta name="theme-color" content="#0d2436">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://*.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>أرقام تفعيل Glass Foreman</title><link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><h1>أرقام تفعيل Glass Foreman</h1><button type="button" id="get" hidden>تحديث</button></header>
+<main>
+  <p id="trouble" role="alert" hidden></p>
+  <section id="in" hidden><h2>تسجيل الدخول</h2><p class="hint">هذه الصفحة لك وحدك. سجّل الدخول بحساب Gmail الخاص بالبرنامج، وليس بحسابك الشخصي.</p><button type="button" class="primary" id="enter">تسجيل الدخول بحساب Google</button></section>
+  <section id="app" hidden><h2>العودة إلى التطبيق</h2><p class="hint">تم الاختيار. اضغط الزر لإكمال الدخول.</p><a class="primary" id="app-go">فتح التطبيق</a></section>
+  <div id="all" hidden>
+    <section id="files" aria-labelledby="files-t"><h2 id="files-t"></h2><p class="hint" id="files-s"></p><label class="pick">اختيار الملف<input type="file" id="file" multiple accept=".pem,.json,application/json,application/x-pem-file,application/octet-stream,text/plain"></label></section>
+    <section aria-labelledby="asks-t"><h2 id="asks-t">ينتظرون الدفع</h2><div id="asks"></div></section>
+    <section aria-labelledby="list-t"><div class="top"><h2 id="list-t">قائمة المشتركين</h2><input id="find" type="search" aria-label="بحث بالاسم أو الهاتف أو الحساب" placeholder="بحث بالاسم أو الهاتف أو الحساب"></div><div id="list"></div></section>
+    <section id="new"><details id="hand"><summary>إضافة مشترك أو تجديد</summary>
+      <form id="form" novalidate>
+        <div class="two"><label>اسم المعمل أو العميل<input id="name" maxlength="60" autocomplete="off"></label><label>هاتفه مع رمز البلد (اختياري)<input id="phone" type="tel" dir="ltr" maxlength="40" autocomplete="off" placeholder="+962…"></label></div>
+        <label>حساب Google للعميل، أو رقم حاسوبه إذا لا يوجد عنده إنترنت<textarea id="device" dir="auto" rows="2" spellcheck="false" aria-describedby="device-s" placeholder="name@gmail.com"></textarea></label><p id="device-s" class="hint" role="status"></p>
+        <div class="two" id="max-row" hidden><label>عدد الأجهزة (كل الهواتف جهاز واحد)<input id="max" type="number" min="1" max="50" value="1"></label></div>
+        <fieldset><legend>النوع</legend><div class="kinds">
+          <label><input type="radio" name="kind" value="temp" checked><span><b>اشتراك</b><small>يتوقف بعد تاريخ</small></span></label>
+          <label><input type="radio" name="kind" value="year"><span><b>شراء دائم</b><small>مع تحديثات حتى تاريخ</small></span></label>
+          <label><input type="radio" name="kind" value="all"><span><b>شراء دائم</b><small>مع كل التحديثات</small></span></label></div></fieldset>
+        <div class="two" id="end-row"><div><label id="end-l" for="end"></label><input id="end" type="date"><div class="quick" id="quick"><button type="button" data-d="14">14 يومًا</button><button type="button" data-d="30">30 يومًا</button><button type="button" data-d="year">سنة</button></div></div></div>
+        <div class="two"><label>لغة الرسالة<select id="lang"><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option></select></label><label>ملاحظة لك، لا تظهر للعميل (اختياري)<input id="note" maxlength="200" autocomplete="off" placeholder="مثلًا: كم دفع"></label></div>
+        <p id="err" role="alert"></p><div class="acts"><button class="primary" id="go">حفظ وتفعيل</button><button type="button" id="clear">مسح الخانات</button></div>
+      </form></details></section>
+    <footer><button type="button" id="out">تسجيل الخروج</button></footer>
+  </div>
+</main>
+<dialog id="ask" aria-labelledby="ask-m"><p id="ask-m"></p><form method="dialog" class="acts"><button id="ask-ok" value="ok"></button><button value="">إغلاق</button></form></dialog>
+<dialog id="made" aria-labelledby="made-t"><h2 id="made-t">تم التفعيل. أرسل هذه الرسالة للعميل:</h2><pre id="msg"></pre><div class="acts"><a class="primary" id="chat" target="_blank" rel="noopener">إرسال عبر واتساب</a><button type="button" id="copy">نسخ الرسالة</button><form method="dialog"><button>إغلاق</button></form></div></dialog>
+<script src="page.js"></script>
+</body></html>
