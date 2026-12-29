@@ -11,6 +11,8 @@ else if (/Windows/.test(a)) (async () => {
 const menu = document.querySelector('.lang');
 const here = document.documentElement.lang, saved = () => { try { return localStorage.getItem('applyghost.lang'); } catch { return here; } }, keep = l => { try { localStorage.setItem('applyghost.lang', l); } catch { /* المتصفح لا يحفظ */ } };
 menu.addEventListener('click', e => { const l = e.target.closest('a')?.dataset.lang; if (l) keep(l); });
+// القادم من بطاقة في موقع applyghost اختار لغته هناك
+if (!saved() && !/github\.io$/.test(location.host) && document.referrer.startsWith('https://applyghost.github.io/')) keep(here);
 // أول زيارة: يختار الزائر لغته، ولغة متصفحه أول القائمة. الإغلاق بدون اختيار يبقي لغة هذه الصفحة، ولا يُسأل مرة ثانية
 const first = document.getElementById('first');
 if (first.showModal && !saved()) {
