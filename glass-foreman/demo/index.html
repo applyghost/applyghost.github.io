@@ -32,6 +32,7 @@
     <button id="b-settings">الإعدادات</button>
     <button id="b-print" class="primary">PDF / طباعة</button>
   </nav>
+  <div id="st" hidden><b id="st-t"></b><form id="st-f" novalidate hidden><label for="st-c">رمز الخروج</label><input id="st-c" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="primary">تأكيد</button></form><button id="st-x" type="button">الخروج من شاشة العامل</button></div>
 </header>
 <main>
   <aside id="form">
@@ -55,6 +56,7 @@
       <div class="acts"><button type="button" class="primary" id="lb-show">عرض توزيع القطع على الألواح</button></div>
       <button type="button" class="link" id="lb-set2">تعديل مقاسات الألواح</button>
     </div></details>
+    <details class="sub lb" id="m-bits"><summary><h2>المتبقي من الخام</h2><span class="val" id="v-bits"></span></summary><div class="in"><div id="bits-find"></div><div id="bits-list"></div></div></details>
     <details class="sub fa" id="m-smart"><summary><h2>كتابة وصف الطلبية</h2><span class="val" id="v-smart"></span></summary><div class="in">
       <textarea id="smart" rows="4" aria-label="وصف الطلبية" placeholder="مثال: واجهة 520×230 مع جانبين 220 وباب في الوسط، زجاج برونزي، إكسسوارات سوداء، U على الجدران وحفر في الأرض والسقف، للعميل أحمد. أو: واجهة 1200×260، 4 غرف بعمق 350"></textarea>
       <div class="row"><button id="b-smart" class="primary">رسم الطلبية</button><span id="smart-got" role="status"></span></div>
@@ -123,7 +125,7 @@
       <div class="fld"><span>المقبض (لونه من لون الإكسسوارات)</span><div class="cards" id="sh-handles"></div></div>
       <p class="hint" id="sh-seal-hint"></p>
       <label class="check" id="row-sh-sweep"><input id="sh-sweep" type="checkbox">شبر شفة أسفل الباب</label>
-      <div class="fld"><span>تثبيت الزجاج الثابت</span><div class="seg" id="sh-fix"><button data-v="u">مقطع U</button><button data-v="clip">كلبسات</button></div></div>
+      <div class="fld"><span>تثبيت الزجاج الثابت</span><div class="seg" id="sh-fix"><button data-v="u">مقطع U</button><button data-v="clip">مربط حائط</button></div></div>
       <div class="fld" id="row-sh-corner"><span>الزاوية بين زجاجين</span><div class="seg" id="sh-corner"><button data-v="silicone">سيليكون</button><button data-v="link">وصلة 90°</button><button data-v="both">وصلة وسيليكون</button></div></div>
       <div class="fld" id="row-sh-lap"><span>عند الزاوية: أي زجاج يغطي طرف الآخر؟</span><div class="seg" id="sh-lap"><button data-v="front">الأمامية تغطي</button><button data-v="side">الجانب يغطي</button></div></div>
       <label class="check" id="row-sh-bar"><input id="sh-bar" type="checkbox">عمود تثبيت من أعلى الزجاج إلى الحائط</label>
@@ -197,14 +199,15 @@
       <div class="swatches" id="metal"></div><div id="metals"></div>
     </div></details>
     <details class="sub fa" id="m-edges"><summary><h2>تثبيت الأطراف</h2><span class="val" id="v-edges"></span></summary><div class="in">
-      <div class="edge"><span>كل الأطراف</span><div class="seg" id="e-all"><button data-v="u">U كندي</button><button data-v="dig">حفر</button></div></div>
-      <div class="edge"><span>السقف</span><div class="seg" id="e-top"><button data-v="u">U كندي</button><button data-v="dig">حفر</button></div></div>
-      <div class="edge"><span>الأرض</span><div class="seg" id="e-bottom"><button data-v="u">U كندي</button><button data-v="dig">حفر</button></div></div>
-      <div class="edge"><span>الحائط الأيمن</span><div class="seg" id="e-right"><button data-v="u">U كندي</button><button data-v="dig">حفر</button></div></div>
-      <div class="edge"><span>الحائط الأيسر</span><div class="seg" id="e-left"><button data-v="u">U كندي</button><button data-v="dig">حفر</button></div></div>
-      <div class="edge" id="row-back"><span>الحائط الخلفي (الفواصل)</span><div class="seg" id="e-back"><button data-v="u">U كندي</button><button data-v="dig">حفر</button></div></div>
+      <div class="edge"><span>كل الأطراف</span><div class="seg" id="e-all"><button data-v="u">U كندي</button><button data-v="dig">حفر</button><button data-v="clip">مربط حائط</button></div></div>
+      <div class="edge"><span>السقف</span><div class="seg" id="e-top"><button data-v="u">U كندي</button><button data-v="dig">حفر</button><button data-v="clip">مربط حائط</button></div></div>
+      <div class="edge"><span>الأرض</span><div class="seg" id="e-bottom"><button data-v="u">U كندي</button><button data-v="dig">حفر</button><button data-v="clip">مربط حائط</button></div></div>
+      <div class="edge"><span>الحائط الأيمن</span><div class="seg" id="e-right"><button data-v="u">U كندي</button><button data-v="dig">حفر</button><button data-v="clip">مربط حائط</button></div></div>
+      <div class="edge"><span>الحائط الأيسر</span><div class="seg" id="e-left"><button data-v="u">U كندي</button><button data-v="dig">حفر</button><button data-v="clip">مربط حائط</button></div></div>
+      <div class="edge" id="row-back"><span>الحائط الخلفي (الفواصل)</span><div class="seg" id="e-back"><button data-v="u">U كندي</button><button data-v="dig">حفر</button><button data-v="clip">مربط حائط</button></div></div>
       <label class="inline" id="dig-row">عمق الحفر (سم)<input id="dig" type="number" min="0.5" max="2" step="0.1" inputmode="decimal"></label>
       <p class="hint after">في الحفر يدخل الزجاج الثابت في الأرض أو الحائط بدون U، ويُضاف العمق إلى مقاس القص.</p>
+      <p class="hint after">مربط الحائط قطع معدنية صغيرة تمسك الزجاج الثابت بدون U ولا حفر، ويناسب الفتحات التي بلا باب مثل شبابيك البنوك. توضع المرابط تلقائيًا، ويمكنك حذف أي مربط أو إضافة غيره.</p>
     </div></details>
     <details class="sub fa" id="m-stamps"><summary><h2>طوابع الإكسسوارات</h2><span class="val" id="v-stamps"></span></summary><div class="in">
       <p class="hint">اضغط القطعة فتُركّب في مكانها الصحيح. لتغيير ارتفاعها، اسحبها في الرسم إلى أعلى أو أسفل.</p><div class="cards" id="palette"></div><button id="b-restamp" class="link">استعادة الإكسسوارات المتوقعة</button>
@@ -216,6 +219,7 @@
         <label>هاتف العميل<input id="o-phone" dir="ltr" inputmode="tel"></label><label>تاريخ الطلبية<input id="o-date" type="date"></label>
         <label>تاريخ التجهيز<input id="o-ready" type="date"></label><label>تاريخ التركيب<input id="o-install" type="date"></label>
         <label class="nlab">تاريخ الإرسال إلى المصنع<input id="o-sent" type="date"></label><label>ساعة التركيب (اختياري)<input id="o-time" type="time"></label>
+        <label>مدة العمل المسموحة (أيام)<input id="o-limit" type="number" min="1" max="365" step="1" inputmode="numeric" placeholder="بدون"></label>
       </div>
       <div class="rem" id="o-rem-row"><label class="check"><input id="o-rem" type="checkbox">التنبيه قبل التركيب</label><div class="two"><label>عدد الأيام قبل التركيب<input id="o-days" type="number" min="0" max="60" step="1" inputmode="numeric"></label><label>الساعة<input id="o-at" type="time"></label></div></div>
       <p class="hint" id="o-wait">يعمل التنبيه بعد اعتماد الطلبية.</p>
@@ -276,7 +280,7 @@
     <div class="acts"><button class="primary" id="n-go">رسم الطلبية</button><button type="button" id="n-cancel">إلغاء</button></div>
   </form></dialog>
 <dialog id="d-more" aria-labelledby="more-t"><h2 id="more-t">ما نوع المشروع الآخر؟</h2><p class="hint">يبقى في الطلبية نفسها، بالعميل نفسه والرقم نفسه.</p><div class="hm-kinds" id="more-kinds"></div><form method="dialog" class="acts"><button>إلغاء</button></form></dialog>
-<dialog id="d-ask" role="alertdialog" aria-labelledby="ask-msg"><p id="ask-msg"></p><form method="dialog" class="acts"><button class="primary" id="ask-save" value="save" hidden>حفظ ومتابعة</button><button class="primary" id="ask-ok" value="ok"></button><button value="">إلغاء</button></form></dialog>
+<dialog id="d-ask" role="alertdialog" aria-labelledby="ask-msg"><p id="ask-msg"></p><form method="dialog" class="acts"><button class="primary" id="ask-save" value="save" hidden>حفظ ومتابعة</button><button class="primary" id="ask-ok" value="ok"></button><button value="" id="ask-no">إلغاء</button></form></dialog>
 <dialog id="d-pdf" aria-labelledby="pdf-title"><h2 id="pdf-title">PDF / طباعة</h2><p class="hint" id="pdf-where" role="status"></p>
   <div class="order" data-doc="front"><div><b><span class="nlab">طلبية العميل</span><span class="lb">طلبية المعمل</span></b><small class="lb">جدول القطع بدون رسومات، مع الملاحظات والتوقيع</small><small class="nlab">فيها اسم العميل ورقمه ومقاس <span class="fa">الواجهة</span><span class="sh">الحمام والشاور</span><span class="fo">البلكون والزجاج</span><span class="rl">قطع الدرابزين</span></small></div><button class="primary" data-a="save">تحميل PDF</button><button data-a="share">مشاركة</button><button data-a="print">طباعة</button></div>
   <div class="order" data-doc="factory"><div><b><span class="nlab">طلبية المصنع</span><span class="lb">توزيع القص</span></b><small class="nlab">مقاس القص لكل قطعة، بدون اسم العميل ورقمه</small><small class="lb">رسمة كل لوح ومكان القطع عليه، بدون اسم العميل ورقمه</small><small class="wait" id="pdf-ok"><span class="nlab">الطلبية غير معتمدة بعد. اعتمدها قبل إرسالها للمصنع.</span><span class="lb">الطلبية غير معتمدة بعد. اعتمدها قبل القص.</span></small></div><button class="primary" data-a="save">تحميل PDF</button><button data-a="share">مشاركة</button><button data-a="print">طباعة</button></div>
@@ -298,7 +302,8 @@
     <div class="acts"><button class="primary" id="c-save">حفظ</button><button type="button" id="c-cancel">إلغاء</button></div>
   </form></dialog>
 <dialog id="d-people" aria-labelledby="pp-title"><h2 id="pp-title">الموظفون والأجهزة</h2><div id="people"></div><form method="dialog"><button>إغلاق</button></form></dialog>
-<dialog id="d-settings"><h2>إعدادات الشركة</h2><p class="hint" id="settings-where" role="status"></p><div id="settings"></div><form method="dialog"><button class="primary">إغلاق</button></form></dialog>
+<dialog id="d-settings"><h2>إعدادات الشركة</h2><div class="set-undo"><button type="button" id="s-undo" disabled>تراجع</button><button type="button" id="s-redo" disabled>إعادة</button></div><p class="hint" id="settings-where" role="status"></p><div id="settings"></div><form method="dialog"><button class="primary">إغلاق</button></form></dialog>
+<dialog id="d-sheet" aria-labelledby="sh-t"><h2 id="sh-t">رسمة القطع</h2><div id="sheet-box"><div id="sheet-pages" class="papers"></div></div><form method="dialog"><button class="primary">إغلاق</button></form></dialog>
 <div id="toast" role="status"></div>
 <div id="wait" dir="ltr" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:20px system-ui,sans-serif">Glass Foreman…</div>
 <script src="app.js" onload="document.getElementById('wait').remove()"></script>
