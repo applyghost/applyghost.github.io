@@ -25,6 +25,9 @@
           <label><input type="radio" name="kind" value="year"><span><b>شراء دائم</b><small>مع تحديثات حتى تاريخ</small></span></label>
           <label><input type="radio" name="kind" value="all"><span><b>شراء دائم</b><small>مع كل التحديثات</small></span></label></div></fieldset>
         <div class="two" id="end-row"><div><label id="end-l" for="end"></label><input id="end" type="date"><div class="quick" id="quick"><button type="button" data-d="14">14 يومًا</button><button type="button" data-d="30">30 يومًا</button><button type="button" data-d="year">سنة</button></div></div></div>
+        <label class="check"><input type="checkbox" id="plant"><span>مع مصنع السيكوريت</span></label>
+        <label class="check" id="money-row" hidden><input type="checkbox" id="money"><span>ومعه المحاسبة</span></label>
+        <div class="two" id="plant-end" hidden><label>المصنع حتى<input id="plant-d" type="date"></label></div>
         <div class="two"><label>لغة الرسالة<select id="lang"><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option></select></label><label>ملاحظة لك، لا تظهر للعميل (اختياري)<input id="note" maxlength="200" autocomplete="off" placeholder="مثلًا: كم دفع"></label></div>
         <p id="err" role="alert"></p><div class="acts"><button class="primary" id="go">حفظ وتفعيل</button><button type="button" id="clear">مسح الخانات</button></div>
       </form></details></section>

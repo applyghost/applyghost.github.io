@@ -13,6 +13,7 @@ input:not([type=radio]),select,textarea{display:block;width:100%;margin-top:5px;
 textarea{resize:vertical;font-family:Consolas,Plex,monospace}textarea:placeholder-shown{direction:ltr;text-align:left}:is(input,select,textarea):focus{border-color:var(--blue);outline:3px solid #0a6a8433}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.hint{margin:4px 0 14px;color:var(--grey);font-size:14px}.hint.good{color:#17663a;font-weight:600}.hint.bad{color:var(--red);font-weight:600}
 fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;cursor:pointer}.check input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--blue)}
 .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kinds label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:400}
 .kinds label:has(:checked){border-color:var(--blue);background:var(--soft)}.kinds small{display:block;color:var(--grey);font-size:13px}.kinds input{margin-top:6px;accent-color:var(--blue)}
 .quick{display:flex;gap:8px;margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:10px}
